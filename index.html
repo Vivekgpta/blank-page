@@ -1,0 +1,1324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vivek Kumar - Web & Java Solutions | Professional Business Websites</title>
+    <meta name="description" content="Professional website development services. Custom websites, e-commerce solutions, and Java development to help businesses grow online.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-bg: #0a0a0f;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #b8b8c7;
+            --border-glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glass);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 15, 0.95);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #667eea;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-primary);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 2rem 4rem;
+        }
+
+        .hero-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .hero-video-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3) 0%, rgba(118, 75, 162, 0.5) 100%);
+            z-index: 1;
+        }
+
+        .hero-video-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(10, 10, 15, 0.8) 100%);
+            z-index: 2;
+        }
+
+        .tech-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(102, 126, 234, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(102, 126, 234, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 0%, #b8b8c7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-weight: 400;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .trust-badges {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .badge:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .badge-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            padding: 2.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-gradient);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: rgba(102, 126, 234, 0.2);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 25px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-btn:hover {
+            background: rgba(102, 126, 234, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Portfolio Section */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .portfolio-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        }
+
+        .portfolio-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .portfolio-content {
+            padding: 2rem;
+        }
+
+        .portfolio-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-content .problem {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tag {
+            padding: 0.4rem 1rem;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: #a8b7ff;
+        }
+
+        .result {
+            background: rgba(76, 175, 80, 0.1);
+            border-left: 3px solid #4caf50;
+            padding: 0.75rem;
+            margin: 1rem 0;
+            color: #81c784;
+            font-size: 0.9rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--primary-gradient);
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-content {
+            width: calc(50% - 40px);
+            padding: 2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            border: 4px solid var(--dark-bg);
+            z-index: 1;
+        }
+
+        /* Testimonials */
+        .testimonials-slider {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial {
+            padding: 3rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .testimonial-role {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Process Steps */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .process-step:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .process-step h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Book Consultation */
+        .book-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 30px;
+            padding: 4rem 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .book-section h2 {
+            font-size: 3rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .book-section .btn-primary {
+            font-size: 1.3rem;
+            padding: 1.5rem 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            padding: 2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-item a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border-glass);
+            background: rgba(10, 10, 15, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: rgba(10, 10, 15, 0.98);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem;
+                border-top: 1px solid var(--border-glass);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .mobile-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .timeline::before {
+                left: 0;
+            }
+
+            .timeline-content {
+                width: calc(100% - 40px);
+                margin-left: 40px !important;
+            }
+
+            .timeline-dot {
+                left: 0;
+                transform: translateX(0);
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-badges {
+                grid-template-columns: 1fr;
+            }
+
+            .book-section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .services-grid,
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">Vivek Kumar</div>
+            <div class="mobile-toggle" id="mobile-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="javascript:void(0)" class="btn btn-primary" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Book Consultation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-video-bg">
+            <div class="tech-grid"></div>
+        </div>
+        <div class="hero-content">
+            <h1>I Build Professional Websites That Grow Your Business</h1>
+            <p class="subtitle">Custom Websites | E-Commerce | Business Solutions | Java Development</p>
+
+            <div class="cta-buttons">
+                <a href="https://wa.me/919142457610?text=Hello%20Vivek,%20I%20want%20to%20discuss%20my%20business%20website." class="btn btn-primary" target="_blank">📱 Book Free Consultation</a>
+                <a href="#portfolio" class="btn btn-secondary">View My Work</a>
+            </div>
+
+            <div class="trust-badges">
+                <div class="badge reveal">
+                    <div class="badge-icon">✅</div>
+                    <h3>10+ Websites</h3>
+                    <p>Successfully Delivered</p>
+                </div>
+                <div class="badge reveal">
+                    <div class="badge-icon">💼</div>
+                    <h3>6 Months</h3>
+                    <p>Professional Experience</p>
+                </div>
+                <div class="badge reveal">
+                    <div class="badge-icon">🛍️</div>
+                    <h3>E-Commerce</h3>
+                    <p>Specialist</p>
+                </div>
+                <div class="badge reveal">
+                    <div class="badge-icon">☕</div>
+                    <h3>Java Developer</h3>
+                    <p>Backend Expert</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-header reveal">
+            <h2>Services That Drive Results</h2>
+            <p>Comprehensive web solutions tailored to grow your business online</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-icon">🌐</div>
+                <h3>Business Website Development</h3>
+                <p>Professional websites that establish your online presence and attract customers 24/7.</p>
+                <a href="https://wa.me/919142457610?text=I'm%20interested%20in%20Business%20Website%20Development" class="service-btn" target="_blank">Enquire Now</a>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">🛒</div>
+                <h3>E-Commerce Development</h3>
+                <p>Complete online stores with payment integration, inventory management, and sales tracking.</p>
+                <a href="https://wa.me/919142457610?text=I'm%20interested%20in%20E-Commerce%20Development" class="service-btn" target="_blank">Enquire Now</a>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">💇</div>
+                <h3>Salon & Local Business Website</h3>
+                <p>Beautiful websites for salons, spas, and local businesses with booking systems.</p>
+                <a href="https://wa.me/919142457610?text=I'm%20interested%20in%20Local%20Business%20Website" class="service-btn" target="_blank">Enquire Now</a>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">🎯</div>
+                <h3>Landing Page Design</h3>
+                <p>High-converting landing pages that turn visitors into customers and grow your sales.</p>
+                <a href="https://wa.me/919142457610?text=I'm%20interested%20in%20Landing%20Page%20Design" class="service-btn" target="_blank">Enquire Now</a>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">🔄</div>
+                <h3>Website Redesign</h3>
+                <p>Modernize your outdated website with fresh design and improved user experience.</p>
+                <a href="https://wa.me/919142457610?text=I'm%20interested%20in%20Website%20Redesign" class="service-btn" target="_blank">Enquire Now</a>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">☕</div>
+                <h3>Java Development</h3>
+                <p>Robust backend solutions, APIs, and enterprise applications using Java technologies.</p>
+                <a href="https://wa.me/919142457610?text=I'm%20interested%20in%20Java%20Development" class="service-btn" target="_blank">Enquire Now</a>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">🔧</div>
+                <h3>Website Maintenance</h3>
+                <p>Keep your website secure, updated, and running smoothly with regular maintenance.</p>
+                <a href="https://wa.me/919142457610?text=I'm%20interested%20in%20Website%20Maintenance" class="service-btn" target="_blank">Enquire Now</a>
+            </div>
+
+            <div class="service-card reveal">
+                <div class="service-icon">⚡</div>
+                <h3>Speed Optimization</h3>
+                <p>Boost your website performance and loading speed for better user experience and SEO.</p>
+                <a href="https://wa.me/919142457610?text=I'm%20interested%20in%20Speed%20Optimization" class="service-btn" target="_blank">Enquire Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio">
+        <div class="section-header reveal">
+            <h2>Recent Projects</h2>
+            <p>Real results for real businesses</p>
+        </div>
+
+        <div class="portfolio-grid">
+            <div class="portfolio-card reveal">
+                <div class="portfolio-image">🛒</div>
+                <div class="portfolio-content">
+                    <h3>E-Commerce Website</h3>
+                    <p class="problem"><strong>Challenge:</strong> Client needed an online store to expand beyond physical location</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">HTML/CSS</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Payment Gateway</span>
+                        <span class="tech-tag">Responsive</span>
+                    </div>
+                    <div class="result">✅ Achieved 200+ online orders in first month</div>
+                    <a href="https://cheer-chisel-54470809.figma.site" class="btn btn-secondary" style="font-size: 0.9rem; padding: 0.7rem 1.5rem; margin-top: 1rem;" target="_blank">View Details</a>
+                </div>
+            </div>
+
+            <div class="portfolio-card reveal">
+                <div class="portfolio-image">💇</div>
+                <div class="portfolio-content">
+                    <h3>Local Salon Website</h3>
+                    <p class="problem"><strong>Challenge:</strong> Salon owner wanted to showcase services and accept online bookings</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Modern Design</span>
+                        <span class="tech-tag">Booking System</span>
+                        <span class="tech-tag">Gallery</span>
+                        <span class="tech-tag">SEO</span>
+                    </div>
+                    <div class="result">✅ 40% increase in customer appointments</div>
+                    <a href="https://www.figma.com/make/KYr1DeniAgdzesO2hAOP8u/Premium-Salon-Website-Design?p=f&t=GLRh1EK03iGuwd2x-0&fullscreen=1" class="btn btn-secondary" style="font-size: 0.9rem; padding: 0.7rem 1.5rem; margin-top: 1rem;" target="_blank">View Details</a>
+                </div>
+            </div>
+<div class="portfolio-card reveal">
+    <div class="portfolio-image">🎨</div>
+    <div class="portfolio-content">
+        <h3>Painting Showcase Website</h3>
+
+        <p class="problem">
+            <strong>Challenge:</strong> Artist needed a modern online gallery to showcase paintings, attract art lovers, and allow visitors to explore artwork collections easily.
+        </p>
+
+        <div class="tech-tags">
+            <span class="tech-tag">HTML/CSS</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">Gallery UI</span>
+            <span class="tech-tag">Responsive</span>
+        </div>
+
+        <div class="result">
+            ✅ Created an aesthetic digital gallery that increased artwork visibility and engagement
+        </div>
+
+        <a href="https://blank-art.vercel.app/"
+           class="btn btn-secondary"
+           style="font-size: 0.9rem; padding: 0.7rem 1.5rem; margin-top: 1rem;"
+           target="_blank">
+           View Details
+        </a>
+    </div>
+</div>
+            <div class="portfolio-card reveal">
+                <div class="portfolio-image">💆</div>
+                <div class="portfolio-content">
+                    <h3>Spa Website</h3>
+                    <p class="problem"><strong>Challenge:</strong> Spa needed elegant online presence to attract premium clients</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Premium Design</span>
+                        <span class="tech-tag">Service Catalog</span>
+                        <span class="tech-tag">Contact Forms</span>
+                        <span class="tech-tag">Mobile First</span>
+                    </div>
+                    <div class="result">✅ Enhanced brand image, 50+ new inquiries</div>
+                    <a href="javascript:void(0)" class="btn btn-secondary" style="font-size: 0.9rem; padding: 0.7rem 1.5rem; margin-top: 1rem;" target="_blank">View Details</a>
+                </div>
+            </div>
+
+            <div class="portfolio-card reveal">
+                <div class="portfolio-image">📝</div>
+                <div class="portfolio-content">
+                    <h3>Quiz Application</h3>
+                    <p class="problem"><strong>Challenge:</strong> Educational platform needed interactive quiz system</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Java Backend</span>
+                        <span class="tech-tag">Database</span>
+                        <span class="tech-tag">Analytics</span>
+                    </div>
+                    <div class="result">✅ Used by 500+ students successfully</div>
+                    <a href="javascript:void(0)" class="btn btn-secondary" style="font-size: 0.9rem; padding: 0.7rem 1.5rem; margin-top: 1rem;" target="_blank">View Details</a>
+                </div>
+            </div>
+
+            <div class="portfolio-card reveal">
+                <div class="portfolio-image">🎯</div>
+                <div class="portfolio-content">
+                    <h3>Business Landing Pages</h3>
+                    <p class="problem"><strong>Challenge:</strong> Multiple businesses needed high-converting landing pages</p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Conversion Focused</span>
+                        <span class="tech-tag">Fast Loading</span>
+                        <span class="tech-tag">Lead Generation</span>
+                        <span class="tech-tag">A/B Tested</span>
+                    </div>
+                    <div class="result">✅ Average 35% conversion rate improvement</div>
+                    <a href="javascript:void(0)" class="btn btn-secondary" style="font-size: 0.9rem; padding: 0.7rem 1.5rem; margin-top: 1rem;" target="_blank">View Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="section-header reveal">
+            <h2>Experience & Credentials</h2>
+            <p>Building expertise through real-world projects</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Java Developer</h3>
+                    <h4 style="color: #667eea; margin-bottom: 0.5rem;">Maharishi Vidya Mandir</h4>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">6 Months Professional Experience</p>
+                    <p>Developed robust backend systems, implemented APIs, and created efficient database solutions for enterprise applications.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Freelance Web Developer</h3>
+                    <h4 style="color: #667eea; margin-bottom: 0.5rem;">Local Businesses & Startups</h4>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">10+ Successful Projects</p>
+                    <p>Delivered custom websites, e-commerce solutions, and business applications that helped clients grow their online presence and revenue.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Java Programming Instructor</h3>
+                    <h4 style="color: #667eea; margin-bottom: 0.5rem;">Teaching & Mentorship</h4>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">Sharing Knowledge</p>
+                    <p>Trained aspiring developers in Java programming, problem-solving, and best practices for building scalable applications.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Education</h3>
+                    <h4 style="color: #667eea; margin-bottom: 0.5rem;">B.Tech Graduate</h4>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">Technical Foundation</p>
+                    <p>Strong foundation in computer science, software engineering principles, and modern development practices.</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <div class="badge" style="display: inline-block; max-width: 500px;">
+                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">B.Tech Graduate | Passionate Problem Solver</h3>
+                <p style="color: var(--text-secondary);">Combining technical expertise with creative solutions to build digital products that make a difference</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <div class="section-header reveal">
+            <h2>What Clients Say</h2>
+            <p>Real feedback from satisfied clients</p>
+        </div>
+
+        <div class="testimonials-slider">
+            <div class="testimonial reveal">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Vivek delivered our salon website on time and increased our online presence significantly. We now get booking requests every day. Highly recommended for local businesses!"</p>
+                <p class="testimonial-author">Priya Sharma</p>
+                <p class="testimonial-role">Salon Owner, Local Business</p>
+            </div>
+
+            <div class="testimonial reveal" style="margin-top: 2rem;">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"The e-commerce website Vivek built for us transformed our business. We went from zero online sales to 200+ orders in the first month. Professional work and great support!"</p>
+                <p class="testimonial-author">Rajesh Gupta</p>
+                <p class="testimonial-role">E-Commerce Business Owner</p>
+            </div>
+
+            <div class="testimonial reveal" style="margin-top: 2rem;">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Outstanding work on our spa website. The design is elegant and perfectly represents our premium brand. We've seen a 50% increase in customer inquiries!"</p>
+                <p class="testimonial-author">Anita Desai</p>
+                <p class="testimonial-role">Spa Manager</p>
+            </div>
+
+            <div class="testimonial reveal" style="margin-top: 2rem;">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"The quiz application Vivek developed is exactly what we needed. Clean, functional, and our students love it. Great technical skills and communication throughout!"</p>
+                <p class="testimonial-author">Dr. Amit Singh</p>
+                <p class="testimonial-role">Educational Platform Director</p>
+            </div>
+
+            <div class="testimonial reveal" style="margin-top: 2rem;">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Vivek redesigned our landing page and the conversion rate improved by 35%. He understands both design and business goals. Will definitely work with him again!"</p>
+                <p class="testimonial-author">Karan Mehta</p>
+                <p class="testimonial-role">Startup Founder</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process">
+        <div class="section-header reveal">
+            <h2>How I Work</h2>
+            <p>A proven process that delivers results</p>
+        </div>
+
+        <div class="process-steps">
+            <div class="process-step reveal">
+                <div class="step-number">1</div>
+                <h3>Requirement Discussion</h3>
+                <p>We discuss your business goals, target audience, and project requirements in detail.</p>
+            </div>
+
+            <div class="process-step reveal">
+                <div class="step-number">2</div>
+                <h3>Planning & Design</h3>
+                <p>Create wireframes and design mockups that align with your brand and objectives.</p>
+            </div>
+
+            <div class="process-step reveal">
+                <div class="step-number">3</div>
+                <h3>Development</h3>
+                <p>Build your website using modern technologies with clean, maintainable code.</p>
+            </div>
+
+            <div class="process-step reveal">
+                <div class="step-number">4</div>
+                <h3>Testing</h3>
+                <p>Rigorous testing across devices and browsers to ensure everything works perfectly.</p>
+            </div>
+
+            <div class="process-step reveal">
+                <div class="step-number">5</div>
+                <h3>Launch & Support</h3>
+                <p>Deploy your website and provide ongoing support to ensure continued success.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book Consultation Section -->
+    <section id="book">
+        <div class="book-section reveal">
+            <h2>Let's Build Your Business Website</h2>
+            <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 2rem; max-width: 700px; margin-left: auto; margin-right: auto;">Ready to take your business online? Let's discuss your project and create a website that drives real results.</p>
+            <a href="https://wa.me/919142457610?text=Hello%20Vivek,%20I%20want%20to%20discuss%20my%20business%20website." class="btn btn-primary" target="_blank">📱 Book Free Consultation on WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header reveal">
+            <h2>Get In Touch</h2>
+            <p>Let's start your digital journey together</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-item reveal">
+                <div class="contact-icon">📱</div>
+                <h3>WhatsApp</h3>
+                <a href="https://wa.me/919142457610" target="_blank">+91 9142457610</a>
+            </div>
+
+            <div class="contact-item reveal">
+                <div class="contact-icon">📧</div>
+                <h3>Email</h3>
+                <a href="mailto:vg877392@gmail.com">vg877392@gmail.com</a>
+            </div>
+
+            <div class="contact-item reveal">
+                <div class="contact-icon">💼</div>
+                <h3>LinkedIn</h3>
+                <a href="https://linkedin.com/in/vivekkumar" target="_blank">linkedin.com/in/vivekkumar</a>
+            </div>
+
+            <div class="contact-item reveal">
+                <div class="contact-icon">💻</div>
+                <h3>GitHub</h3>
+                <a href="https://github.com/Vivekgpta/" target="_blank">github.com/vivekkumar</a>
+            </div>
+
+            <div class="contact-item reveal">
+                <div class="contact-icon">📍</div>
+                <h3>Location</h3>
+                <p>Bhopal, India</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p style="color: var(--text-secondary); font-size: 1rem;">&copy; 2026 Vivek Kumar | Web & Java Solutions</p>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">Helping Businesses Go Digital with Powerful Web Solutions</p>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll reveal animation
+        const reveals = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Initial check
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                heroContent.style.transform = `translateY(${scrolled * 0.5}px)`;
+                heroContent.style.opacity = 1 - (scrolled * 0.001);
+            }
+        });
+
+        // Animated counter for trust badges (optional enhancement)
+        const animateValue = (element, start, end, duration) => {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                element.textContent = Math.floor(progress * (end - start) + start) + '+';
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        };
+    </script>
+</body>
+</html>
